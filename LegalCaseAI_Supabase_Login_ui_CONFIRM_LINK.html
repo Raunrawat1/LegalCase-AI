@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LegalCase AI — Research Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#11293a;--muted:#667786;--line:#dfe6e9;--cream:#f7f5f0;--paper:#fffefa;--teal:#08696a;--teal2:#0b7e7e;--gold:#e6a62c;--light:#e8f3f1;--nav:#0e2738}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px}.app{min-height:100vh;display:grid;grid-template-columns:244px 1fr}.sidebar{background:var(--nav);color:#dce8ed;padding:24px 15px;position:fixed;width:244px;top:0;bottom:0;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;padding:0 9px 27px}.mark{width:31px;height:31px;background:var(--gold);border-radius:8px;display:grid;place-items:center;color:var(--nav);font-family:Georgia;font-size:20px;font-weight:bold}.mark svg{width:21px;height:21px}.brand strong{color:white;letter-spacing:-.5px;font-size:17px}.brand span{color:#9bb0ba}.workspace-label{font-size:10px;text-transform:uppercase;letter-spacing:1.4px;color:#78909c;padding:0 9px 9px}.nav{display:grid;gap:3px}.nav a{color:#b5c7ce;text-decoration:none;padding:10px 10px;border-radius:7px;display:flex;align-items:center;gap:11px;cursor:pointer}.nav a:hover,.nav a.active{background:#214152;color:white}.nav svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8}.nav .count{margin-left:auto;border-radius:10px;background:#e4a832;color:#132a39;font-size:10px;font-weight:bold;padding:2px 6px}.side-bottom{margin-top:auto;border-top:1px solid #284456;padding:17px 8px 0}.user{display:flex;align-items:center;gap:9px}.avatar{width:30px;height:30px;border-radius:50%;background:#dcac5b;color:#273642;display:grid;place-items:center;font-weight:bold;font-size:12px}.user small{display:block;color:#89a0aa;font-size:11px;margin-top:2px}.trial{margin-top:18px;background:#173b4d;padding:13px;border-radius:9px}.trial b{font-size:12px;color:#fff}.trial p{font-size:11px;line-height:1.4;color:#9eb4be;margin:5px 0 10px}.trial button{background:transparent;border:1px solid #527080;color:#dce8ed;border-radius:5px;font-size:11px;padding:6px 8px;cursor:pointer}.main{grid-column:2;padding:0 42px 44px;max-width:1510px;width:100%;margin:auto}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink)}.top-actions{display:flex;gap:10px;align-items:center}.icon-button{width:34px;height:34px;border:1px solid var(--line);background:var(--paper);border-radius:7px;display:grid;place-items:center;color:#506571;cursor:pointer}.icon-button svg{width:17px}.upgrade{background:var(--teal);color:white;border:0;border-radius:6px;padding:9px 13px;font-weight:600;font-size:12px;cursor:pointer}.hero{padding:35px 0 28px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}.eyebrow{font-family:'DM Mono';font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--teal);font-weight:bold}.hero h1{font-family:'Playfair Display',serif;font-size:36px;letter-spacing:-1.3px;line-height:1.1;margin:7px 0 9px}.hero p{margin:0;color:var(--muted);font-size:15px}.date{color:var(--muted);font-size:12px}.search-shell{background:var(--paper);border:1px solid #d7e1e1;border-radius:11px;box-shadow:0 7px 24px rgba(29,55,62,.05);padding:8px;display:flex;align-items:center;gap:10px}.search-icon{width:38px;display:grid;place-items:center;color:var(--teal)}.search-icon svg{width:20px}.search-input{border:0;outline:0;flex:1;font:15px 'DM Sans';color:var(--ink);min-width:0}.search-input::placeholder{color:#91a0a6}.jurisdiction{border-left:1px solid var(--line);padding-left:14px;color:#536a74;font-size:12px;white-space:nowrap}.search-button{border:0;background:var(--teal);border-radius:7px;color:#fff;font-weight:600;padding:11px 17px;cursor:pointer}.quick{padding:14px 2px 28px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.quick span{font-size:12px;color:var(--muted);margin-right:3px}.chip{border:1px solid #d8e0df;background:transparent;color:#4f656f;border-radius:20px;padding:6px 11px;font:11px 'DM Sans';cursor:pointer}.chip:hover{border-color:var(--teal);color:var(--teal)}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}.card{background:var(--paper);border:1px solid #dce5e4;border-radius:10px;box-shadow:0 4px 14px rgba(29,55,62,.035)}.card-head{padding:18px 20px 12px;display:flex;align-items:center;justify-content:space-between}.card-title{font-size:15px;font-weight:700;letter-spacing:-.2px}.link{color:var(--teal);font-size:12px;font-weight:600;cursor:pointer}.continue{padding:0 20px 18px}.research-card{border:1px solid #d9e4e1;border-radius:8px;padding:15px;margin-top:8px;display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;cursor:pointer}.research-card:hover{border-color:#93bdb8;background:#fcfefd}.case-icon{width:34px;height:34px;background:#eaf3f1;border-radius:7px;display:grid;place-items:center;color:var(--teal)}.case-icon svg{width:18px}.research-card b{font-size:13px;display:block;line-height:1.35}.research-card p{font-size:11px;color:var(--muted);margin:4px 0 0}.progress{width:88px;text-align:right}.progress span{font-size:11px;color:var(--teal);font-weight:600}.bar{height:4px;background:#e7eeed;border-radius:5px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--teal);border-radius:4px}.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}.projects{padding:0 20px 17px}.project{padding:12px 0;border-top:1px solid #e7eceb;display:flex;align-items:center;gap:10px}.project:first-child{border-top:0}.folder{width:30px;height:28px;border-radius:5px;background:#f5ead1;display:grid;place-items:center;color:#a97a1d}.project b{font-size:12px;display:block}.project small{font-size:10px;color:var(--muted)}.project .tag{margin-left:auto;font-size:10px;background:#eaf3f1;color:var(--teal);padding:4px 7px;border-radius:10px}.authorities{padding:0 20px 17px}.authority{border-top:1px solid #e7eceb;padding:12px 0}.authority:first-child{border-top:0}.authority b{font-family:'Playfair Display';font-size:13px;line-height:1.25}.authority p{font-size:11px;color:var(--muted);margin:4px 0}.court{font:10px 'DM Mono';color:#9b761f;text-transform:uppercase}.right-col{display:grid;gap:22px}.actions{padding:4px 17px 17px;display:grid;grid-template-columns:1fr 1fr;gap:9px}.action{background:#f7faf9;border:1px solid #e0e9e7;border-radius:8px;padding:12px;min-height:92px;cursor:pointer}.action:hover{border-color:#81aaa5;background:#f1f8f6}.action svg{width:19px;color:var(--teal);margin-bottom:8px}.action b{display:block;font-size:12px}.action small{display:block;margin-top:3px;font-size:10px;line-height:1.3;color:var(--muted)}.activity{padding:0 20px 17px}.activity-item{display:grid;grid-template-columns:26px 1fr auto;gap:9px;padding:10px 0;border-top:1px solid #e7eceb;align-items:start}.activity-item:first-child{border-top:0}.activity-dot{width:25px;height:25px;border-radius:50%;background:#eef4f3;color:var(--teal);display:grid;place-items:center}.activity-dot svg{width:13px}.activity-item b{font-size:12px;display:block;font-weight:600}.activity-item p{margin:2px 0 0;color:var(--muted);font-size:10px}.activity-item time{color:#9ba7ab;font-size:10px;white-space:nowrap}.notice{margin-top:22px;background:#eaf3f1;border:1px solid #cfe2df;padding:13px 15px;border-radius:8px;color:#49636a;font-size:11px;line-height:1.5}.notice b{color:var(--teal)}.modal{position:fixed;inset:0;background:rgba(10,29,40,.44);display:none;place-items:center;padding:20px;z-index:4}.modal.open{display:grid}.modal-box{max-width:630px;width:100%;background:var(--paper);border-radius:12px;box-shadow:0 25px 80px rgba(0,0,0,.25);padding:26px;position:relative}.close{position:absolute;right:15px;top:14px;background:none;border:0;font-size:22px;color:#667;cursor:pointer}.result-label{color:var(--teal);font:11px 'DM Mono';text-transform:uppercase}.modal h2{font-family:'Playfair Display';font-size:25px;margin:8px 0}.answer{background:#f0f7f5;border-left:3px solid var(--teal);padding:13px 15px;line-height:1.5;color:#304d58}.law-row{display:flex;gap:10px;border-top:1px solid #e3e9e8;margin-top:16px;padding-top:15px}.law-badge{background:#f7e5b9;color:#775610;height:fit-content;border-radius:4px;padding:5px 7px;font:10px 'DM Mono';white-space:nowrap}.law-row b{font-size:13px}.law-row p{font-size:12px;color:var(--muted);line-height:1.4;margin:4px 0}.source{font-size:10px;color:var(--teal);font-weight:600}.toast{position:fixed;right:25px;bottom:24px;background:#133b49;color:#fff;padding:12px 16px;border-radius:7px;box-shadow:0 7px 18px #0002;font-size:12px;transform:translateY(90px);opacity:0;transition:.25s;z-index:5}.toast.show{transform:translateY(0);opacity:1}@media(max-width:1000px){.app{grid-template-columns:72px 1fr}.sidebar{width:72px;padding:20px 10px}.brand{padding:0 10px 30px}.brand strong,.brand span,.workspace-label,.nav a span,.nav .count,.side-bottom{display:none}.nav a{justify-content:center;padding:11px}.main{padding:0 25px}.grid{grid-template-columns:1fr}.right-col{grid-template-columns:1fr 1fr}.notice{grid-column:1/-1}}@media(max-width:650px){.app{display:block}.sidebar{display:none}.main{padding:0 16px}.hero{grid-template-columns:1fr;padding:25px 0 18px}.hero h1{font-size:30px}.topbar{height:62px}.date{display:none}.search-shell{flex-wrap:wrap}.jurisdiction{border-left:0;padding-left:47px;width:100%;order:2}.search-button{margin-left:auto}.quick{padding-bottom:18px}.grid,.split,.right-col{grid-template-columns:1fr}.progress{display:none}}
+  
+    /* Authentication flow fixes */
+    .auth-socials{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+    .auth-social{display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #d7e1e1;background:#fff;border-radius:8px;padding:11px 10px;font:600 12px inherit;color:#26343a;cursor:pointer}
+    .auth-social:hover{background:#f7f8f6}
+    .social-icon{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+    .google-icon{font-family:Arial,sans-serif}
+    .apple-icon{font-size:15px}
+    .auth-divider{display:flex;align-items:center;gap:10px;margin:18px 0 2px;color:#8a989d;font-size:11px}
+    .auth-divider:before,.auth-divider:after{content:"";height:1px;background:#dfe5e4;flex:1}
+    .auth-continue{width:100%;margin-top:12px}
+
+      .auth-confirm-icon{width:52px;height:52px;border:1px solid #cfdad8;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 0 16px;font-size:24px;color:#486f67;background:#f5f8f7}
+  </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="app"><aside class="sidebar"><div class="brand"><div class="mark" aria-label="LegalCase AI logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v21M10 8h12M8 12l-4 7h8l-4-7ZM24 12l-4 7h8l-4-7ZM11 26h10" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div><strong>LegalCase <span>AI</span></strong></div><div class="workspace-label">Workspace</div><nav class="nav">
+    <a class="active" onclick="closeWorkspace()"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zM13 21h8v-8h-8zM13 3v8h8V3zM3 21h8v-6H3z"/></svg><span>Dashboard</span></a>
+    <a onclick="openWorkspace('research')"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><span>Legal Research</span></a>
+    <a onclick="openWorkspace('library')"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Case Library</span></a>
+    <a onclick="openWorkspace('projects')"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v10H3z"/></svg><span>Projects</span><i class="count">4</i></a>
+    <a onclick="openWorkspace('documents')"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 15v5h14v-5"/></svg><span>Documents</span></a>
+    <a onclick="openWorkspace('authorities')"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Saved Authorities</span></a>
+  </nav><div class="side-bottom"><div class="user" onclick="signOut()" title="Sign out"><div class="avatar" id="profileInitial">Y</div><div><b id="profileName">YAMAN</b><small>Student plan · Sign out</small></div></div><div class="trial"><b>Unlock advanced research</b><p>Get unlimited searches, comparison and export.</p><button onclick="showToast('Upgrade options coming soon')">View plans</button></div></div></aside>
+  <main class="main"><header class="topbar"><div class="crumb"><b>Research workspace</b> &nbsp;/&nbsp; Dashboard</div><div class="top-actions"><button class="icon-button" onclick="showToast('No new notifications')" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><button class="upgrade" onclick="showToast('Upgrade options coming soon')">Upgrade plan</button></div></header>
+  <section class="hero"><div><div class="eyebrow" id="greetingName">Good afternoon, YAMAN</div><h1>Your legal research, in one place.</h1><p>Find the right law. Understand the case. Build better arguments.</p></div><div class="date">Friday, 22 August 2026</div></section>
+  <section><div class="search-shell"><div class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></div><input id="researchQuery" class="search-input" placeholder="Ask a legal research question…" value="Can a plaint be rejected if no cause of action is disclosed?" onkeydown="if(event.key==='Enter') runSearch()"><div class="jurisdiction">India &nbsp;⌄</div><button class="search-button" onclick="runSearch()">Research</button></div><div class="quick"><span>Try a question</span><button class="chip" onclick="setQuery('What are the grounds for anticipatory bail?')">Anticipatory bail</button><button class="chip" onclick="setQuery('Explain Article 21 and preventive detention')">Article 21</button><button class="chip" onclick="setQuery('How is an arbitral award set aside?')">Arbitration</button></div></section>
+  <section class="card" style="margin-bottom:22px"><div class="card-head"><div><div class="card-title">Research history</div><div style="color:var(--muted);font-size:11px;margin-top:3px">A timeline of your saved research, projects, cases and documents</div></div><a class="link" onclick="clearHistory()">Clear history</a></div><div id="historyList" class="activity" style="display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px"></div></section>
+  <section class="grid"><div><div class="card"><div class="card-head"><div class="card-title">Continue researching</div><a class="link" onclick="document.getElementById('historyList').scrollIntoView({behavior:'smooth'})">View history</a></div><div class="continue">
+    <div class="research-card" onclick="runSearch()"><div class="case-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h11l3 3v15H5z"/><path d="M8 11h8M8 15h6M16 3v4h4"/></svg></div><div><b>Rejection of plaint for non-disclosure of cause of action</b><p>Order VII Rule 11, Code of Civil Procedure</p></div><div class="progress"><span>In progress</span><div class="bar"><i style="width:66%"></i></div></div></div>
+    <div class="research-card" onclick="setQuery('What constitutes a valid arbitral award under Section 34?');focusSearch()"><div class="case-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h11l3 3v15H5z"/><path d="M8 11h8M8 15h6M16 3v4h4"/></svg></div><div><b>Setting aside arbitral awards: scope of judicial review</b><p>Section 34, Arbitration and Conciliation Act</p></div><div class="progress"><span>Saved</span><div class="bar"><i style="width:100%"></i></div></div></div>
+  </div></div><div class="split"><div class="card"><div class="card-head"><div class="card-title">Research projects</div><a class="link" onclick="showToast('New project created')">+ New project</a></div><div class="projects"><div class="project"><div class="folder">▰</div><div><b>Constitutional validity of preventive detention</b><small>12 cases · 6 notes</small></div><span class="tag">Active</span></div><div class="project"><div class="folder">▰</div><div><b>Arbitration — Section 34</b><small>8 cases · 3 notes</small></div><span class="tag">Active</span></div><div class="project"><div class="folder">▰</div><div><b>Moot court: criminal procedure</b><small>17 cases · 9 notes</small></div></div></div></div><div class="card"><div class="card-head"><div class="card-title">Suggested authorities</div><a class="link" onclick="showToast('Authority library opened')">Explore</a></div><div class="authorities"><div class="authority"><b>T. Arivandandam v. T.V. Satyapal</b><p><span class="court">Supreme Court · 1977</span> &nbsp;•&nbsp; Meaningful reading of plaint</p></div><div class="authority"><b>Saleem Bhai v. State of Maharashtra</b><p><span class="court">Supreme Court · 2003</span> &nbsp;•&nbsp; Scope of Order VII Rule 11</p></div><div class="authority"><b>Church of Christ Charitable Trust v. Ponniamman Educational Trust</b><p><span class="court">Supreme Court · 2012</span> &nbsp;•&nbsp; Cause of action</p></div></div></div></div></div>
+  <div class="right-col"><div class="card"><div class="card-head"><div class="card-title">Quick actions</div></div><div class="actions"><div class="action" onclick="focusSearch()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg><b>Research issue</b><small>Find law &amp; precedents</small></div><div class="action" onclick="showToast('Select a judgment to begin analysis')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 3h11l3 3v15H5z"/><path d="M8 11h8M8 15h6"/></svg><b>Analyze judgment</b><small>Generate a case brief</small></div><div class="action" onclick="showToast('Choose two or more cases to compare')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/><path d="M7 9h1M16 9h1"/></svg><b>Compare cases</b><small>Trace the legal principle</small></div><div class="action" onclick="showToast('Document upload is ready')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 15v5h14v-5"/></svg><b>Upload document</b><small>Ask questions of your PDF</small></div></div></div><div class="card"><div class="card-head"><div class="card-title">Recent activity</div><a class="link" onclick="showToast('Activity history opened')">View all</a></div><div class="activity"><div class="activity-item"><div class="activity-dot">✓</div><div><b>Research saved to project</b><p>Arbitration — Section 34</p></div><time>2h ago</time></div><div class="activity-item"><div class="activity-dot">+</div><div><b>Added an authority</b><p>Saleem Bhai v. State of Maharashtra</p></div><time>Yesterday</time></div><div class="activity-item"><div class="activity-dot">↗</div><div><b>Document analysis completed</b><p>Written_Submissions.pdf</p></div><time>Aug 19</time></div></div></div></div></section>
+  <div class="notice"><b>Research, not legal advice.</b> LegalCase AI provides source-grounded legal research support. Always verify authorities and seek qualified professional advice for consequential matters.</div>
+  </main></div>
+  <div class="modal" id="modal"><div class="modal-box"><button class="close" onclick="closeModal()">×</button><div class="result-label">AI research result · Indian law</div><h2>Issue identified: rejection of plaint</h2><div class="answer"><b>Research summary.</b> A plaint may be rejected under <b>Order VII Rule 11(a), CPC</b> where it does not disclose a cause of action. The court assesses this from the plaint itself, treating its averments as true at this stage.</div><div class="law-row"><div class="law-badge">CPC<br>O. VII R. 11</div><div><b>Relevant provision</b><p>The court shall reject a plaint where it does not disclose a cause of action.</p><span class="source">View statute →</span></div></div><div class="law-row"><div class="law-badge">SC<br>1977</div><div><b>T. Arivandandam v. T.V. Satyapal</b><p>Important authority on examining a plaint meaningfully to determine whether a real cause of action is disclosed.</p><span class="source">Open case analysis →</span></div></div></div></div>
+  <div class="modal" id="workspaceModal"><div class="modal-box" style="max-width:880px"><button class="close" onclick="closeWorkspace()">×</button><div class="result-label" id="workspaceKicker">Research workspace</div><h2 id="workspaceTitle"></h2><div id="workspaceContent"></div></div></div><div class="toast" id="toast"></div>
+  <script>const workspaceViews={research:{title:'Legal research',body:'<div class="answer"><b>Start a source-grounded search.</b> Ask a question to identify relevant statutes, sections, and judicial authorities.</div><div class="search-shell" style="margin-top:16px"><input class="search-input" placeholder="e.g. What are the grounds for anticipatory bail?"><button class="search-button" onclick="closeWorkspace();focusSearch()">Search</button></div>'},library:{title:'Case library',body:'<div class="law-row"><div class="law-badge">SC<br>1977</div><div><b>T. Arivandandam v. T.V. Satyapal</b><p>Order VII Rule 11 · Meaningful reading of the plaint.</p><span class="source">Open case analysis →</span></div></div><div class="law-row"><div class="law-badge">SC<br>2003</div><div><b>Saleem Bhai v. State of Maharashtra</b><p>Scope and timing of rejection under Order VII Rule 11.</p><span class="source">Open case analysis →</span></div></div><div class="law-row"><div class="law-badge">SC<br>2012</div><div><b>Church of Christ Charitable Trust v. Ponniamman Educational Trust</b><p>Disclosure of cause of action in a plaint.</p><span class="source">Open case analysis →</span></div></div>'},projects:{title:'Research projects',body:'<div class="research-card"><div class="case-icon">▰</div><div><b>Constitutional validity of preventive detention</b><p>12 cases · 6 notes · Updated today</p></div><div class="progress"><span>Active</span></div></div><div class="research-card"><div class="case-icon">▰</div><div><b>Arbitration — Section 34</b><p>8 cases · 3 notes · Updated yesterday</p></div><div class="progress"><span>Active</span></div></div><button class="search-button" style="margin-top:16px" onclick="showToast(\'New project created\')">+ Create project</button>'},documents:{title:'Documents',body:'<div class="answer"><b>Analyze a legal document.</b> Upload judgments, pleadings, contracts, or research documents and ask AI questions grounded in the text.</div><div style="margin-top:16px;border:2px dashed #b8d4ce;padding:30px;text-align:center;border-radius:8px;color:#56717a"><b>Choose a document to analyze</b><p style="font-size:12px">PDF, DOCX, or TXT · Processed only in this browser preview</p><input id="fileUpload" type="file" accept=".pdf,.doc,.docx,.txt" style="display:none" onchange="handleFile(this)"><button class="search-button" onclick="document.getElementById(\'fileUpload\').click()">Choose file</button><div id="fileStatus" style="display:none;margin-top:14px;background:#eaf3f1;padding:10px;border-radius:6px"></div></div>'},authorities:{title:'Saved authorities',body:'<div class="law-row"><div class="law-badge">CPC<br>O. VII</div><div><b>Order VII Rule 11, Code of Civil Procedure</b><p>Rejection of plaint — saved to Moot court: criminal procedure.</p><span class="source">View statute →</span></div></div><div class="law-row"><div class="law-badge">SC<br>1977</div><div><b>T. Arivandandam v. T.V. Satyapal</b><p>Saved authority · tagged #CivilProcedure</p><span class="source">Open case analysis →</span></div></div>'}};function openWorkspace(view){let v=workspaceViews[view];document.getElementById('workspaceTitle').textContent=v.title;document.getElementById('workspaceContent').innerHTML=v.body;document.getElementById('workspaceModal').classList.add('open')}function closeWorkspace(){document.getElementById('workspaceModal').classList.remove('open')}function handleFile(input){const file=input.files[0];if(!file)return;const status=document.getElementById('fileStatus');status.style.display='block';status.innerHTML='<b>✓ '+file.name+'</b><br><span style="font-size:11px">Document selected · Ready for AI analysis</span><br><button class="search-button" style="margin-top:10px" onclick="showToast(\'Analysis started for '+file.name+'\')">Analyze document</button>'}function setQuery(q){document.getElementById('researchQuery').value=q}function focusSearch(){document.getElementById('researchQuery').focus();window.scrollTo({top:120,behavior:'smooth'})}function runSearch(){let q=document.getElementById('researchQuery').value.trim();if(!q){focusSearch();return}document.querySelector('.modal h2').textContent=q.toLowerCase().includes('arbitral')?'Issue identified: setting aside an arbitral award':'Issue identified: rejection of plaint';document.getElementById('modal').classList.add('open')}function closeModal(){document.getElementById('modal').classList.remove('open')}function showToast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.classList.remove('show'),2200)}document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}))</script>
+  <script>
+    workspaceViews.library = {title:'Case library',body:`
+      <div class="answer"><b>Your authorities and judgment files.</b> Add a judgment to extract its case details, then save it to a research project.</div>
+      <input id="caseUpload" type="file" accept=".pdf,.doc,.docx,.txt" style="display:none" onchange="handleCaseUpload(this)">
+      <button class="search-button" style="margin-top:16px" onclick="document.getElementById('caseUpload').click()">+ Add judgment or case file</button>
+      <div id="caseUploadStatus"></div>
+      <div id="caseList">
+        <div class="law-row"><div class="law-badge">SC<br>1977</div><div><b>T. Arivandandam v. T.V. Satyapal</b><p>Order VII Rule 11 · Meaningful reading of the plaint.</p><span class="source">Open case analysis →</span></div></div>
+        <div class="law-row"><div class="law-badge">SC<br>2003</div><div><b>Saleem Bhai v. State of Maharashtra</b><p>Scope and timing of rejection under Order VII Rule 11.</p><span class="source">Open case analysis →</span></div></div>
+      </div>`};
+    workspaceViews.projects = {title:'Research projects',body:`
+      <div id="projectList">
+        <div class="research-card"><div class="case-icon">▰</div><div><b>Constitutional validity of preventive detention</b><p>12 cases · 6 notes · Updated today</p></div><div class="progress"><span>Active</span></div></div>
+        <div class="research-card"><div class="case-icon">▰</div><div><b>Arbitration — Section 34</b><p>8 cases · 3 notes · Updated yesterday</p></div><div class="progress"><span>Active</span></div></div>
+      </div>
+      <div class="search-shell" style="margin-top:16px"><input id="projectName" class="search-input" placeholder="Name your research project" onkeydown="if(event.key==='Enter')createProject()"><button class="search-button" onclick="createProject()">Create project</button></div>`};
+    function handleCaseUpload(input){const file=input.files[0];if(!file)return;document.getElementById('caseUploadStatus').innerHTML=`<div class="answer" style="margin-top:14px"><b>✓ ${file.name}</b><br><span style="font-size:12px">Judgment added to your library · ready for structured case analysis</span></div>`;document.getElementById('caseList').insertAdjacentHTML('afterbegin',`<div class="law-row"><div class="law-badge">NEW<br>FILE</div><div><b>${file.name.replace(/\.[^/.]+$/,'')}</b><p>Uploaded judgment · Awaiting case analysis</p><span class="source">Analyze & save to project →</span></div></div>`);showToast('Judgment added to Case Library')}
+    function createProject(){const input=document.getElementById('projectName'),name=input.value.trim();if(!name){input.focus();return}document.getElementById('projectList').insertAdjacentHTML('afterbegin',`<div class="research-card"><div class="case-icon">▰</div><div><b>${name}</b><p>0 cases · 0 notes · Created just now</p></div><div class="progress"><span>New</span></div></div>`);input.value='';showToast('Research project created')}
+  </script>
+  <script>
+    workspaceViews.projects = {title:'Research projects',body:`
+      <div class="answer"><b>Organize every authority in one place.</b> Create a new project, import saved project material, or open an existing workspace.</div>
+      <input id="projectImport" type="file" accept=".pdf,.doc,.docx,.txt,.zip" style="display:none" onchange="importProject(this)">
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px"><button class="search-button" onclick="document.getElementById('projectImport').click()">Import from computer</button><button class="chip" onclick="document.getElementById('projectName').focus()">+ New project</button></div>
+      <div id="projectList" style="margin-top:14px">
+        <div class="research-card" onclick="openProjectDetails('Constitutional validity of preventive detention')"><div class="case-icon">▰</div><div><b>Constitutional validity of preventive detention</b><p>12 cases · 6 notes · 3 documents · Updated today</p></div><div class="progress"><span>Open →</span></div></div>
+        <div class="research-card" onclick="openProjectDetails('Arbitration — Section 34')"><div class="case-icon">▰</div><div><b>Arbitration — Section 34</b><p>8 cases · 3 notes · 1 document · Updated yesterday</p></div><div class="progress"><span>Open →</span></div></div>
+        <div class="research-card" onclick="openProjectDetails('Moot court: criminal procedure')"><div class="case-icon">▰</div><div><b>Moot court: criminal procedure</b><p>17 cases · 9 notes · 4 documents · Updated Aug 19</p></div><div class="progress"><span>Open →</span></div></div>
+      </div>
+      <div class="search-shell" style="margin-top:16px"><input id="projectName" class="search-input" placeholder="Name your research project" onkeydown="if(event.key==='Enter')createProject()"><button class="search-button" onclick="createProject()">Create project</button></div>`};
+    function importProject(input){const file=input.files[0];if(!file)return;const clean=file.name.replace(/\.[^/.]+$/,'');document.getElementById('projectList').insertAdjacentHTML('afterbegin',`<div class="research-card" onclick="openProjectDetails('${clean.replace(/'/g,"\\'")}')"><div class="case-icon">↥</div><div><b>${clean}</b><p>Imported from ${file.name} · Ready to organize</p></div><div class="progress"><span>Open →</span></div></div>`);showToast('Project imported from your computer')}
+    function createProject(){const input=document.getElementById('projectName'),name=input.value.trim();if(!name){input.focus();return}document.getElementById('projectList').insertAdjacentHTML('afterbegin',`<div class="research-card" onclick="openProjectDetails('${name.replace(/'/g,"\\'")}')"><div class="case-icon">▰</div><div><b>${name}</b><p>0 cases · 0 notes · New project</p></div><div class="progress"><span>Open →</span></div></div>`);input.value='';showToast('Research project created')}
+    function openProjectDetails(name){document.getElementById('workspaceKicker').textContent='Project workspace';document.getElementById('workspaceTitle').textContent=name;document.getElementById('workspaceContent').innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px"><button class="search-button" onclick="showToast('Add an authority from Case Library')">+ Add authority</button><button class="chip" onclick="showToast('Choose a project document to upload')">Upload document</button><button class="chip" onclick="showToast('New note created')">+ Add note</button></div><div class="split" style="margin-top:0"><div class="card"><div class="card-head"><div class="card-title">Cases & authorities</div><a class="link">View all</a></div><div class="authorities"><div class="authority"><b>T. Arivandandam v. T.V. Satyapal</b><p><span class="court">Supreme Court · 1977</span> · Order VII Rule 11</p></div><div class="authority"><b>Saleem Bhai v. State of Maharashtra</b><p><span class="court">Supreme Court · 2003</span> · Rejection of plaint</p></div></div></div><div class="card"><div class="card-head"><div class="card-title">Project material</div></div><div class="activity"><div class="activity-item"><div class="activity-dot">▣</div><div><b>Written_Submissions.pdf</b><p>Document · AI analysis ready</p></div></div><div class="activity-item"><div class="activity-dot">✎</div><div><b>Research note: key arguments</b><p>Note · Edited today</p></div></div><div class="activity-item"><div class="activity-dot">#</div><div><b>#Article21 #Bail #ConstitutionalLaw</b><p>Project tags</p></div></div></div></div></div><div class="notice"><b>Project view:</b> Add authorities, upload documents, create notes, and use saved material to generate a research report.</div>`}
+  </script>
+  <script>
+    const defaultHistory = [
+      {icon:'▰', title:'Created project', detail:'Constitutional validity of preventive detention', time:'Today'},
+      {icon:'↥', title:'Added document', detail:'Written_Submissions.pdf', time:'Aug 19'},
+      {icon:'⚖', title:'Saved authority', detail:'Saleem Bhai v. State of Maharashtra', time:'Aug 18'}
+    ];
+    function historyData(){try{return JSON.parse(localStorage.getItem('legalcase-history')) || defaultHistory}catch(e){return defaultHistory}}
+    function renderHistory(){const items=historyData();const target=document.getElementById('historyList');if(!target)return;target.innerHTML=items.length?items.slice(0,6).map(item=>`<div class="activity-item"><div class="activity-dot">${item.icon}</div><div><b>${item.title}</b><p>${item.detail}</p></div><time>${item.time}</time></div>`).join(''):'<div style="padding:0 0 14px;color:var(--muted);font-size:12px">Your research activity will appear here.</div>'}
+    function addHistory(title,detail,icon='•'){const items=historyData();items.unshift({title,detail,icon,time:'Just now'});localStorage.setItem('legalcase-history',JSON.stringify(items.slice(0,20)));renderHistory()}
+    function clearHistory(){localStorage.setItem('legalcase-history','[]');renderHistory();showToast('Research history cleared')}
+    const previousCreateProject=createProject, previousImportProject=importProject, previousHandleCaseUpload=handleCaseUpload, previousHandleFile=handleFile, previousOpenProjectDetails=openProjectDetails;
+    createProject=function(){const input=document.getElementById('projectName'),name=input&&input.value.trim();previousCreateProject();if(name)addHistory('Created project',name,'▰')}
+    importProject=function(input){const file=input.files[0];previousImportProject(input);if(file)addHistory('Imported project',file.name,'↥')}
+    handleCaseUpload=function(input){const file=input.files[0];previousHandleCaseUpload(input);if(file)addHistory('Added case file',file.name,'⚖')}
+    handleFile=function(input){const file=input.files[0];previousHandleFile(input);if(file)addHistory('Added document',file.name,'▣')}
+    openProjectDetails=function(name){previousOpenProjectDetails(name);addHistory('Opened project',name,'▰')}
+    renderHistory();
+  </script>
+  <script>
+    workspaceViews.deleteDocuments = {title:'Delete documents',body:`
+      <div class="answer"><b>Manage uploaded documents.</b> Removing a document takes it out of this LegalCase AI workspace. This does not delete the original from your computer.</div>
+      <div id="deleteDocumentList" style="margin-top:14px">
+        <div class="law-row" id="doc-written-submissions"><div class="law-badge">PDF</div><div style="flex:1"><b>Written_Submissions.pdf</b><p>Uploaded Aug 19 · AI analysis completed</p></div><button class="chip" style="color:#a24036;border-color:#e3bbb6" onclick="deleteDocument('doc-written-submissions','Written_Submissions.pdf')">Delete</button></div>
+        <div class="law-row" id="doc-preventive-detention"><div class="law-badge">PDF</div><div style="flex:1"><b>Preventive_Detention_Notes.pdf</b><p>Uploaded Aug 17 · Added to Constitutional validity project</p></div><button class="chip" style="color:#a24036;border-color:#e3bbb6" onclick="deleteDocument('doc-preventive-detention','Preventive_Detention_Notes.pdf')">Delete</button></div>
+        <div class="law-row" id="doc-moot-memo"><div class="law-badge">DOCX</div><div style="flex:1"><b>Moot_Memo_Draft.docx</b><p>Uploaded Aug 15 · 14 AI questions asked</p></div><button class="chip" style="color:#a24036;border-color:#e3bbb6" onclick="deleteDocument('doc-moot-memo','Moot_Memo_Draft.docx')">Delete</button></div>
+      </div>`};
+    function deleteDocument(id,name){const row=document.getElementById(id);if(!row)return;row.style.opacity='.45';row.querySelector('button').textContent='Deleted';row.querySelector('button').disabled=true;row.querySelector('button').style.cursor='default';addHistory('Deleted document',name,'×');showToast(name+' removed from workspace')}
+  </script>
+  <script>
+    const deleteButton = (id,name) => `<button class="chip" style="color:#a24036;border-color:#e3bbb6" onclick="event.stopPropagation();deleteWorkspaceItem('${id}','${name}')">Delete</button>`;
+    workspaceViews.library = {title:'Case library',body:`
+      <div class="answer"><b>Your authorities and judgment files.</b> Add a judgment, analyze it, or remove an authority you no longer need.</div>
+      <input id="caseUpload" type="file" accept=".pdf,.doc,.docx,.txt" style="display:none" onchange="handleCaseUpload(this)">
+      <button class="search-button" style="margin-top:16px" onclick="document.getElementById('caseUpload').click()">+ Add judgment or case file</button>
+      <div id="caseUploadStatus"></div><div id="caseList">
+        <div class="law-row" id="case-arivandandam"><div class="law-badge">SC<br>1977</div><div style="flex:1"><b>T. Arivandandam v. T.V. Satyapal</b><p>Order VII Rule 11 · Meaningful reading of the plaint.</p></div>${deleteButton('case-arivandandam','T. Arivandandam v. T.V. Satyapal')}</div>
+        <div class="law-row" id="case-saleem"><div class="law-badge">SC<br>2003</div><div style="flex:1"><b>Saleem Bhai v. State of Maharashtra</b><p>Scope and timing of rejection under Order VII Rule 11.</p></div>${deleteButton('case-saleem','Saleem Bhai v. State of Maharashtra')}</div>
+        <div class="law-row" id="case-church"><div class="law-badge">SC<br>2012</div><div style="flex:1"><b>Church of Christ Charitable Trust v. Ponniamman Educational Trust</b><p>Disclosure of cause of action in a plaint.</p></div>${deleteButton('case-church','Church of Christ Charitable Trust')}</div>
+      </div>`};
+    workspaceViews.projects = {title:'Research projects',body:`
+      <div class="answer"><b>Organize every authority in one place.</b> Open, import, create, or remove a project from your workspace.</div>
+      <input id="projectImport" type="file" accept=".pdf,.doc,.docx,.txt,.zip" style="display:none" onchange="importProject(this)">
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px"><button class="search-button" onclick="document.getElementById('projectImport').click()">Import from computer</button><button class="chip" onclick="document.getElementById('projectName').focus()">+ New project</button></div>
+      <div id="projectList" style="margin-top:14px">
+        <div class="research-card" id="project-detention" onclick="openProjectDetails('Constitutional validity of preventive detention')"><div class="case-icon">▰</div><div><b>Constitutional validity of preventive detention</b><p>12 cases · 6 notes · 3 documents · Updated today</p></div>${deleteButton('project-detention','Constitutional validity of preventive detention')}</div>
+        <div class="research-card" id="project-arbitration" onclick="openProjectDetails('Arbitration — Section 34')"><div class="case-icon">▰</div><div><b>Arbitration — Section 34</b><p>8 cases · 3 notes · 1 document · Updated yesterday</p></div>${deleteButton('project-arbitration','Arbitration — Section 34')}</div>
+        <div class="research-card" id="project-moot" onclick="openProjectDetails('Moot court: criminal procedure')"><div class="case-icon">▰</div><div><b>Moot court: criminal procedure</b><p>17 cases · 9 notes · 4 documents · Updated Aug 19</p></div>${deleteButton('project-moot','Moot court: criminal procedure')}</div>
+      </div><div class="search-shell" style="margin-top:16px"><input id="projectName" class="search-input" placeholder="Name your research project" onkeydown="if(event.key==='Enter')createProject()"><button class="search-button" onclick="createProject()">Create project</button></div>`};
+    workspaceViews.documents = {title:'Documents',body:`
+      <div class="answer"><b>Analyze and manage legal documents.</b> Upload a document, ask questions about it, or remove it from the workspace.</div>
+      <div style="margin-top:16px;border:2px dashed #b8d4ce;padding:22px;text-align:center;border-radius:8px;color:#56717a"><b>Choose a document to analyze</b><p style="font-size:12px">PDF, DOCX, or TXT · Processed only in this browser preview</p><input id="fileUpload" type="file" accept=".pdf,.doc,.docx,.txt" style="display:none" onchange="handleFile(this)"><button class="search-button" onclick="document.getElementById('fileUpload').click()">Choose file</button><div id="fileStatus" style="display:none;margin-top:14px;background:#eaf3f1;padding:10px;border-radius:6px"></div></div>
+      <div style="margin-top:16px" id="documentList"><div class="law-row" id="document-written"><div class="law-badge">PDF</div><div style="flex:1"><b>Written_Submissions.pdf</b><p>AI analysis completed · Added to Moot court project</p></div>${deleteButton('document-written','Written_Submissions.pdf')}</div><div class="law-row" id="document-preventive"><div class="law-badge">PDF</div><div style="flex:1"><b>Preventive_Detention_Notes.pdf</b><p>AI analysis ready · Added to preventive detention project</p></div>${deleteButton('document-preventive','Preventive_Detention_Notes.pdf')}</div></div>`};
+    function deleteWorkspaceItem(id,name){const row=document.getElementById(id);if(!row)return;row.remove();addHistory('Deleted from workspace',name,'×');showToast(name+' deleted')}
+  </script>
+  <script>
+    const deletedItemsKey = 'legalcase-deleted-items';
+    function deletedItems(){try{return JSON.parse(localStorage.getItem(deletedItemsKey)) || []}catch(e){return []}}
+    function applyDeletedItems(){deletedItems().forEach(id=>document.getElementById(id)?.remove())}
+    const originalOpenWorkspace = openWorkspace;
+    openWorkspace = function(view){originalOpenWorkspace(view);applyDeletedItems()};
+    deleteWorkspaceItem = function(id,name){const row=document.getElementById(id);if(!row)return;const deleted=deletedItems();if(!deleted.includes(id)){deleted.push(id);localStorage.setItem(deletedItemsKey,JSON.stringify(deleted))}row.remove();addHistory('Deleted from workspace',name,'×');showToast(name+' deleted')};
+  </script>
+  <style>
+    .auth-gate{position:fixed;inset:0;z-index:30;display:none;place-items:center;padding:22px;background:var(--cream)}.auth-gate.open{display:grid}.auth-card{width:min(400px,100%);background:var(--cream);border-radius:14px;padding:6px 6px 30px}.auth-mark{width:60px;height:60px;background:#4F46E5;color:#fff;border-radius:15px;display:grid;place-items:center;margin:20px auto 16px;box-shadow:4px 4px 0 #111}.auth-mark svg{width:30px;height:30px}.auth-card h1{font:800 25px/1.18 'DM Sans',sans-serif;text-transform:uppercase;text-align:center;margin:0 0 8px;letter-spacing:-.3px}.auth-card p{color:var(--muted);line-height:1.5;margin:0 0 23px}.auth-card p.auth-sub{text-align:center;margin:0 0 24px;font-size:13.5px}.auth-label{font:700 11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.6px;color:#3e5660;display:block;margin:16px 0 7px}.auth-input{width:100%;border:2px solid #111;border-radius:8px;padding:12px 13px;font:14px 'DM Sans';outline:0;background:#fff}.auth-input:focus{box-shadow:3px 3px 0 #111}.auth-input:disabled{background:#f2f3f1;color:#96a2a6}.role-toggle{display:flex;gap:10px}.role-btn{flex:1;border:2px solid #111;border-radius:8px;padding:11px 8px;background:#fff;font:700 12px 'DM Mono',monospace;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 #111;transition:.12s}.role-btn.active{background:#34E19D;box-shadow:2px 2px 0 #111;transform:translate(1px,1px)}.row-between{display:flex;align-items:baseline;justify-content:space-between}.forgot-link{font:700 11px 'DM Mono';text-transform:uppercase;color:#4F46E5;text-decoration:none;cursor:pointer}.auth-submit{margin-top:22px;width:100%;padding:14px;background:#4F46E5;border:2px solid #111;border-radius:9px;color:white;font:800 14px 'DM Sans';text-transform:uppercase;letter-spacing:.4px;cursor:pointer;box-shadow:4px 4px 0 #111}.auth-submit:active{box-shadow:2px 2px 0 #111;transform:translate(2px,2px)}.auth-submit:disabled{opacity:.62;cursor:not-allowed}.auth-divider{display:flex;align-items:center;gap:10px;margin:24px 0 16px;color:#8a989d;font:700 10px 'DM Mono';text-transform:uppercase;letter-spacing:.6px}.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:#dfe6e9}.social-row{display:flex;gap:10px}.social-btn{flex:1;border:2px solid #111;border-radius:8px;padding:11px;background:#fff;font:700 12px 'DM Mono';text-transform:uppercase;cursor:pointer;box-shadow:3px 3px 0 #111}.auth-footer{margin-top:22px;background:#eceae3;border-radius:10px;padding:13px;text-align:center;font-size:12.5px;color:#556}.auth-footer .link{color:#4F46E5;font-weight:700}.auth-fine{font-size:11px;color:#8a989d;margin-top:14px!important;text-align:center}.user{cursor:pointer}
+    .auth-banner{border-radius:8px;padding:11px 13px;font-size:12.5px;line-height:1.5;margin:0 0 8px}
+    .auth-banner.error{background:#fdecec;border:1px solid #f3c6c6;color:#8a2f2f}
+    .auth-banner.success{background:#eaf6f0;border:1px solid #bfe3cd;color:#1f6b45}
+    .otp-boxes{display:flex;gap:8px;justify-content:center;margin:18px 0 4px}
+    .otp-box{width:15%;max-width:46px;aspect-ratio:1/1.15;text-align:center;font-size:21px;font-family:'DM Mono',monospace;border:1px solid #d7e1e1;border-radius:8px;outline-color:var(--teal);padding:0}
+    .otp-box.filled{border-color:var(--teal)}
+    .otp-box:disabled{background:#f2f3f1;color:#96a2a6}
+    .auth-fine .link{font-size:11px}
+    .link.disabled{color:#a9b6ba;cursor:not-allowed;pointer-events:none}
+    #authOtpScreen h1{text-align:left}
+  </style>
+  <div class="auth-gate" id="authGate">
+  <div class="auth-card">
+    <div class="auth-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5v21M10 8h12M8 12l-4 7h8l-4-7ZM24 12l-4 7h8l-4-7ZM11 26h10" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+    <div id="authFormScreen">
+      <h1 id="authHeading">Welcome back,<br>counsel.</h1>
+      <p class="auth-sub" id="authSubheading">Your legal edge, powered by AI.</p>
+      <div class="auth-banner" id="authBanner" style="display:none" role="alert"></div>
+
+      <form id="authForm" onsubmit="continueWithEmail(event)">
+        <div id="signupFields" style="display:none">
+          <label class="auth-label" for="authName">Full name</label>
+          <input class="auth-input" id="authName" type="text" autocomplete="name" placeholder="Your full name">
+
+          <label class="auth-label">Select role</label>
+          <div class="role-toggle" role="group" aria-label="Select role">
+            <button type="button" class="role-btn active" id="roleAdvocateBtn" onclick="selectRole('advocate')">Advocate</button>
+            <button type="button" class="role-btn" id="roleStudentBtn" onclick="selectRole('student')">Law Student</button>
+          </div>
+        </div>
+
+        <label class="auth-label" for="authEmail">Email</label>
+        <input class="auth-input" id="authEmail" required type="email" autocomplete="email" placeholder="counsel@lawfirm.com">
+
+        <label class="auth-label" for="authPassword">Password</label>
+        <input class="auth-input" id="authPassword" required type="password" autocomplete="current-password" placeholder="Enter your password">
+
+        <div id="confirmPasswordWrap" style="display:none">
+          <label class="auth-label" for="authConfirmPassword">Confirm password</label>
+          <input class="auth-input" id="authConfirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password">
+        </div>
+
+        <div class="row-between" id="forgotPasswordRow">
+          <span></span>
+          <a href="#" class="link" onclick="forgotPassword(event)">Forgot password?</a>
+        </div>
+
+        <button class="auth-continue" id="authContinueBtn" type="submit">Log in</button>
+      </form>
+
+      <div class="auth-divider"><span>or continue with</span></div>
+      <div class="auth-socials">
+        <button type="button" class="auth-social" onclick="continueWithOAuth('google')">
+          <span class="social-icon google-icon">G</span><span>Google</span>
+        </button>
+        <button type="button" class="auth-social" onclick="continueWithOAuth('apple')">
+          <span class="social-icon apple-icon">●</span><span>Apple</span>
+        </button>
+      </div>
+
+      <div class="auth-footer" id="authFooterLogin">
+        New here? <a href="#" class="link" onclick="showSignup(event)">Join the bar</a>
+      </div>
+      <div class="auth-footer" id="authFooterSignup" style="display:none">
+        Already have an account? <a href="#" class="link" onclick="showLogin(event)">Log in</a>
+      </div>
+      <p class="auth-fine">By continuing, you agree to use LegalCase AI responsibly.</p>
+    </div>
+
+    <div id="authOtpScreen" style="display:none">
+      <div class="auth-confirm-icon" aria-hidden="true">✓</div>
+      <h1>Check your email.</h1>
+      <p class="auth-sub">We sent a confirmation link to <b id="authOtpEmailLabel"></b>. Open that email and click <b>Confirm your email address</b> to finish creating your account.</p>
+      <div class="auth-banner" id="authOtpBanner" style="display:none" role="alert"></div>
+      <button class="auth-continue" id="openEmailHintBtn" type="button" onclick="openEmailAppHint()">I've confirmed my email</button>
+      <div style="display:flex;justify-content:space-between;gap:12px;margin-top:14px">
+        <a href="#" class="link" onclick="backToEmailStep(event)">← Back</a>
+        <a href="#" class="link" id="resendLink" onclick="resendConfirmation(event)">Resend email</a>
+      </div>
+      <p class="auth-fine" style="margin-top:16px">After you click the confirmation link, you'll be returned to LegalCase AI automatically. If the page does not update, refresh it.</p>
+    </div>
+  </div>
+</div>
+  <script>
+    /* =========================================================
+       LEGALCASE AI — SUPABASE AUTH + DATABASE
+       Multi-user persistence lives in Supabase. The browser only
+       keeps the Supabase auth session; workspace records do not use
+       localStorage.
+       ========================================================= */
+    const LC_SUPABASE_URL = "https://tgolzujxewnclnbrtlzk.supabase.co";
+    const LC_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Oi7sZp35eBzlYk_rgr-xUg_FcEjwRRc";
+    const supabaseClient = window.supabase.createClient(LC_SUPABASE_URL, LC_SUPABASE_PUBLISHABLE_KEY, {
+      auth: {
+        persistSession: true,     // keeps the user logged in across page refreshes
+        autoRefreshToken: true,   // silently renews the session before it expires
+        detectSessionInUrl: false // we no longer use link-based sign-in, so no URL parsing needed
+      }
+    });
+
+    let currentUser = null;
+    let currentProfile = null;
+    let pendingAuthEmail = '';
+    let pendingAuthName = '';
+    let authSending = false;
+    let otpVerifying = false;
+    let resendCooldownTimer = null;
+    let selectedRole = 'advocate';
+    function selectRole(role){
+      selectedRole = role;
+      document.getElementById('roleAdvocateBtn')?.classList.toggle('active', role==='advocate');
+      document.getElementById('roleStudentBtn')?.classList.toggle('active', role==='student');
+    }
+
+    const SEED_PROJECTS = [
+      { name:'Constitutional validity of preventive detention', description:'Research on constitutional challenges to preventive detention.' },
+      { name:'Arbitration — Section 34', description:'Research on setting aside arbitral awards.' },
+      { name:'Moot court: criminal procedure', description:'Authorities and research for criminal procedure.' }
+    ];
+    const SEED_CASES = [
+      { title:'T. Arivandandam v. T.V. Satyapal', court:'Supreme Court of India', year:1977, subject:'Order VII Rule 11', description:'Meaningful reading of the plaint.' },
+      { title:'Saleem Bhai v. State of Maharashtra', court:'Supreme Court of India', year:2003, subject:'Order VII Rule 11', description:'Scope and timing of rejection of plaint.' },
+      { title:'Church of Christ Charitable Trust v. Ponniamman Educational Trust', court:'Supreme Court of India', year:2012, subject:'Cause of action', description:'Disclosure of cause of action in a plaint.' }
+    ];
+
+    function escapeHtml(value){
+      return String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+    }
+    function formatTime(value){
+      if(!value) return '';
+      const d=new Date(value), now=new Date(), diff=Math.max(0, now-d);
+      const mins=Math.floor(diff/60000), hrs=Math.floor(mins/60), days=Math.floor(hrs/24);
+      if(mins<1)return 'Just now'; if(mins<60)return mins+'m ago'; if(hrs<24)return hrs+'h ago'; if(days<7)return days+'d ago';
+      return d.toLocaleDateString(undefined,{month:'short',day:'numeric'});
+    }
+    function setBusy(button,busy,text){ if(!button)return; button.disabled=busy; if(busy){button.dataset.originalText=button.textContent;button.textContent=text||'Working…'}else if(button.dataset.originalText){button.textContent=button.dataset.originalText;delete button.dataset.originalText} }
+    function showError(error){ console.error(error); showToast(error?.message || 'Something went wrong'); }
+
+    let authMode='login';
+    let pendingAuthPassword='';
+    let pendingAuthOtpType='signup';
+
+    function setUserProfile(user, profile){
+      const name=(profile?.full_name || user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'User').trim();
+      document.getElementById('profileName').textContent=name.toUpperCase();
+      document.getElementById('profileInitial').textContent=name.charAt(0).toUpperCase();
+      document.getElementById('greetingName').textContent='Good afternoon, '+name.toUpperCase();
+    }
+
+    function openAuthGate(){ document.getElementById('authGate').classList.add('open'); }
+    function closeAuthGate(){ document.getElementById('authGate').classList.remove('open'); }
+
+    function showFormScreen(){
+      document.getElementById('authFormScreen').style.display='block';
+      document.getElementById('authOtpScreen').style.display='none';
+    }
+
+    function showOtpScreenFor(email){
+      document.getElementById('authOtpEmailLabel').textContent=email;
+      document.getElementById('authFormScreen').style.display='none';
+      document.getElementById('authOtpScreen').style.display='block';
+      clearBanner('authOtpBanner');
+      clearOtpBoxes();
+      focusOtpBox(0);
+    }
+
+    function showBanner(elId, kind, message){
+      const el=document.getElementById(elId); if(!el)return;
+      el.className='auth-banner '+kind; el.textContent=message; el.style.display='block';
+    }
+
+    function clearBanner(elId){
+      const el=document.getElementById(elId); if(!el)return;
+      el.style.display='none'; el.textContent='';
+    }
+
+    function resetContinueButton(){
+      const button=document.getElementById('authContinueBtn');
+      if(button){ button.disabled=false; button.textContent=authMode==='signup'?'Create account':'Log in'; }
+      ['authEmail','authPassword','authName','authConfirmPassword'].forEach(id=>{
+        const el=document.getElementById(id); if(el)el.disabled=false;
+      });
+    }
+
+    function showLogin(event){
+      if(event)event.preventDefault();
+      authMode='login';
+      clearInterval(resendCooldownTimer);
+      clearBanner('authBanner');
+      document.getElementById('authHeading').innerHTML='Welcome back,<br>counsel.';
+      document.getElementById('authSubheading').textContent='Your legal edge, powered by AI.';
+      document.getElementById('signupFields').style.display='none';
+      document.getElementById('confirmPasswordWrap').style.display='none';
+      document.getElementById('forgotPasswordRow').style.display='flex';
+      document.getElementById('authFooterLogin').style.display='block';
+      document.getElementById('authFooterSignup').style.display='none';
+      document.getElementById('authPassword').autocomplete='current-password';
+      document.getElementById('authPassword').placeholder='Enter your password';
+      document.getElementById('authName').required=false;
+      document.getElementById('authConfirmPassword').required=false;
+      document.getElementById('authForm').reset();
+      selectRole('advocate');
+      resetContinueButton();
+      showFormScreen();
+    }
+
+    function showSignup(event){
+      if(event)event.preventDefault();
+      authMode='signup';
+      clearInterval(resendCooldownTimer);
+      clearBanner('authBanner');
+      document.getElementById('authHeading').innerHTML='Join the bar.';
+      document.getElementById('authSubheading').textContent='Create your LegalCase AI account.';
+      document.getElementById('signupFields').style.display='block';
+      document.getElementById('confirmPasswordWrap').style.display='block';
+      document.getElementById('forgotPasswordRow').style.display='none';
+      document.getElementById('authFooterLogin').style.display='none';
+      document.getElementById('authFooterSignup').style.display='block';
+      document.getElementById('authPassword').autocomplete='new-password';
+      document.getElementById('authPassword').placeholder='Create a password';
+      document.getElementById('authName').required=true;
+      document.getElementById('authConfirmPassword').required=true;
+      document.getElementById('authForm').reset();
+      selectRole('advocate');
+      resetContinueButton();
+      showFormScreen();
+      setTimeout(()=>document.getElementById('authName')?.focus(),50);
+    }
+
+    // Email confirmation flow: Supabase sends a confirmation link.
+    function clearOtpBoxes(){}
+    function focusOtpBox(){}
+    function getOtpValue(){ return ''; }
+    function setupOtpBoxes(){}
+    setupOtpBoxes();
+
+    function startResendCooldown(linkEl, seconds){
+      clearInterval(resendCooldownTimer);
+      let remaining=seconds;
+      linkEl.classList.add('disabled');
+      const tick=()=>{
+        if(remaining<=0){ linkEl.classList.remove('disabled'); linkEl.textContent='Resend email'; clearInterval(resendCooldownTimer); return; }
+        linkEl.textContent='Resend email ('+remaining+'s)';
+        remaining-=1;
+      };
+      tick();
+      resendCooldownTimer=setInterval(tick,1000);
+    }
+
+    function getAuthRedirectUrl(){
+      const protocol=window.location.protocol;
+      if(protocol==='http:' || protocol==='https:'){
+        return window.location.origin + window.location.pathname;
+      }
+      return undefined;
+    }
+
+    async function continueWithEmail(event){
+      event.preventDefault();
+      if(authSending)return;
+
+      const emailInput=document.getElementById('authEmail');
+      const passwordInput=document.getElementById('authPassword');
+      const nameInput=document.getElementById('authName');
+      const confirmInput=document.getElementById('authConfirmPassword');
+      const button=document.getElementById('authContinueBtn');
+      const email=emailInput.value.trim().toLowerCase();
+      const password=passwordInput.value;
+      const name=(nameInput?.value||'').trim();
+
+      clearBanner('authBanner');
+
+      if(authMode==='signup'){
+        if(!name){ showBanner('authBanner','error','Please enter your name.'); nameInput.focus(); return; }
+        if(password.length<6){ showBanner('authBanner','error','Password must be at least 6 characters.'); passwordInput.focus(); return; }
+        if(password!==confirmInput.value){ showBanner('authBanner','error','Passwords do not match.'); confirmInput.focus(); return; }
+      }
+
+      authSending=true;
+      [emailInput,passwordInput,nameInput,confirmInput].forEach(el=>{ if(el)el.disabled=true; });
+      button.disabled=true;
+      button.textContent=authMode==='signup'?'Creating account…':'Logging in…';
+
+      try{
+        if(authMode==='login'){
+          // LOGIN NEVER CREATES A USER and never sends an OTP.
+          const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+          if(error)throw error;
+          currentUser=data.user;
+          await ensureProfile(currentUser);
+          closeAuthGate();
+          await seedWorkspace(currentUser);
+          await refreshDashboard();
+          await renderHistory();
+          await addDatabaseHistory('Signed in to workspace',currentUser.email||'Account','✓');
+        }else{
+          const {data,error}=await supabaseClient.auth.signUp({
+            email,
+            password,
+            options:{
+              data:{full_name:name,role:selectedRole},
+              emailRedirectTo:getAuthRedirectUrl()
+            }
+          });
+          if(error)throw error;
+
+          // With Confirm email enabled, Supabase returns a user but no session.
+          // Supabase sends the standard confirmation-link email. The link returns to
+          // this page and the auth state listener below completes the sign-in.
+          pendingAuthEmail=email;
+          pendingAuthName=name;
+          pendingAuthPassword='';
+          pendingAuthOtpType='signup';
+
+          if(data.session){
+            currentUser=data.user;
+            await ensureProfile(currentUser);
+            closeAuthGate();
+            await seedWorkspace(currentUser);
+            await refreshDashboard();
+            await renderHistory();
+            await addDatabaseHistory('Created account',email,'✓');
+          }else{
+            showOtpScreenFor(email);
+            startResendCooldown(document.getElementById('resendLink'),45);
+            showBanner('authOtpBanner','success','Confirmation email sent. Open your email and click the confirmation link.');
+          }
+        }
+      }catch(error){
+        const message=error?.message||'Authentication failed. Please try again.';
+        showBanner('authBanner','error',message);
+        console.error('Authentication error:',error);
+      }finally{
+        authSending=false;
+        resetContinueButton();
+      }
+    }
+
+    function openEmailAppHint(){
+      clearBanner('authOtpBanner');
+      showBanner('authOtpBanner','success','Once you click the confirmation link in your email, return here. Your verified session will be detected automatically.');
+    }
+
+    async function resendConfirmation(event){
+      event.preventDefault();
+      const link=event.currentTarget;
+      if(link.classList.contains('disabled'))return;
+      clearBanner('authOtpBanner');
+      try{
+        const options={};
+        const redirect=getAuthRedirectUrl();
+        if(redirect)options.emailRedirectTo=redirect;
+        const {error}=await supabaseClient.auth.resend({type:'signup',email:pendingAuthEmail,options});
+        if(error)throw error;
+        showBanner('authOtpBanner','success','A new confirmation email has been sent to '+pendingAuthEmail+'.');
+        startResendCooldown(link,45);
+      }catch(error){
+        showBanner('authOtpBanner','error',error?.message||'We could not resend the confirmation email. Please try again.');
+      }
+    }
+
+    async function forgotPassword(event){
+      event.preventDefault();
+      const email=document.getElementById('authEmail').value.trim().toLowerCase();
+      clearBanner('authBanner');
+      if(!email){
+        showBanner('authBanner','error','Enter your email address first, then choose Forgot password.');
+        document.getElementById('authEmail').focus();
+        return;
+      }
+      try{
+        const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.href});
+        if(error)throw error;
+        showBanner('authBanner','success','If an account exists for this email, a password reset email has been sent.');
+      }catch(error){
+        showBanner('authBanner','error',error?.message||'We could not start the password reset.');
+      }
+    }
+
+    async function continueWithOAuth(provider){
+      clearBanner('authBanner');
+      try{
+        const {error}=await supabaseClient.auth.signInWithOAuth({
+          provider,
+          options:{redirectTo:window.location.href}
+        });
+        if(error)throw error;
+      }catch(error){
+        showBanner('authBanner','error',error?.message||('Unable to continue with '+provider+'. Please check the provider configuration in Supabase.'));
+        console.error(provider+' OAuth error:',error);
+      }
+    }
+
+    function backToEmailStep(event){
+      event.preventDefault();
+      clearInterval(resendCooldownTimer);
+      clearBanner('authOtpBanner');
+      showFormScreen();
+      if(authMode==='signup')showSignup();
+      else showLogin();
+    }
+
+    async function signOut(){
+      try{
+        clearInterval(resendCooldownTimer);
+        const {error}=await supabaseClient.auth.signOut();
+        if(error) throw error;
+      }catch(error){
+        console.error(error);
+      }finally{
+        currentUser=null; currentProfile=null;
+        pendingAuthEmail=''; pendingAuthName=''; pendingAuthPassword=''; pendingAuthOtpType='signup';
+        authMode='login';
+        clearBanner('authBanner'); clearBanner('authOtpBanner');
+        document.getElementById('authForm')?.reset();
+        clearOtpBoxes();
+        resetContinueButton();
+        showFormScreen();
+        openAuthGate();
+        showToast('Signed out');
+      }
+    }
+
+    async function ensureProfile(user){
+      const name=(user.user_metadata?.full_name || user.user_metadata?.name || pendingAuthName || document.getElementById('authName')?.value.trim() || user.email?.split('@')[0] || 'User').trim();
+      const role=user.user_metadata?.role || selectedRole || 'advocate';
+      const {data,error}=await supabaseClient.from('profiles').upsert({id:user.id,full_name:name,email:user.email||null,role},{onConflict:'id'}).select().single();
+      if(error)throw error;
+      currentProfile=data;
+      setUserProfile(user,data);
+      return data;
+    }
+
+    async function seedWorkspace(user){
+      const {count,error:countError}=await supabaseClient.from('projects').select('id',{count:'exact',head:true}).eq('user_id',user.id);
+      if(countError)throw countError;
+      if((count||0)>0)return;
+      const {data:projects,error}=await supabaseClient.from('projects').insert(SEED_PROJECTS.map(p=>({...p,user_id:user.id}))).select();
+      if(error)throw error;
+      const civilProject=projects?.find(p=>p.name.includes('preventive detention')) || projects?.[0];
+      const arbitrationProject=projects?.find(p=>p.name.includes('Arbitration')) || projects?.[1];
+      if(!civilProject)return;
+      const cases=SEED_CASES.map((c,i)=>({...c,user_id:user.id,project_id:i===1?civilProject.id:civilProject.id}));
+      if(arbitrationProject){ cases[2].project_id=arbitrationProject.id; }
+      const {error:caseError}=await supabaseClient.from('cases').insert(cases);
+      if(caseError)throw caseError;
+    }
+
+    async function initApp(){
+      try{
+        // If a valid Supabase session already exists (returning user), this
+        // resolves with it immediately — no OTP screen is ever shown.
+        const {data:{session},error}=await supabaseClient.auth.getSession();
+        if(error)throw error;
+
+        if(!session){
+          showFormScreen();
+          openAuthGate();
+          return;
+        }
+        currentUser=session.user;
+        closeAuthGate();
+        await ensureProfile(currentUser);
+        await seedWorkspace(currentUser);
+        await refreshDashboard();
+        await renderHistory();
+      }catch(error){
+        console.error(error);
+        showFormScreen();
+        openAuthGate();
+      }
+    }
+
+    supabaseClient.auth.onAuthStateChange(async (_event,session)=>{
+      if(session && (!currentUser || currentUser.id!==session.user.id)){
+        currentUser=session.user;
+        try{
+          await ensureProfile(currentUser);
+          await seedWorkspace(currentUser);
+          clearInterval(resendCooldownTimer);
+          clearBanner('authBanner'); clearBanner('authOtpBanner');
+          showFormScreen();
+          closeAuthGate();
+          await refreshDashboard();
+          await renderHistory();
+          await addDatabaseHistory('Signed in to workspace',currentUser.email||'Account','✓');
+        }catch(error){showError(error);}
+      }else if(!session){currentUser=null;currentProfile=null;}
+    });
+
+    async function requireUser(){
+      if(currentUser)return currentUser;
+      const {data:{session}}=await supabaseClient.auth.getSession();
+      if(session){currentUser=session.user;return currentUser;}
+      openAuthGate(); throw new Error('Please sign in first.');
+    }
+
+    async function addDatabaseHistory(title,detail,icon='•'){
+      try{
+        const user=await requireUser();
+        const {error}=await supabaseClient.from('history').insert({user_id:user.id,title,detail,icon});
+        if(error)throw error;
+        await renderHistory();
+      }catch(error){console.error('History:',error);}
+    }
+
+    // Compatibility wrapper used by the original UI.
+    function addHistory(title,detail,icon='•'){ addDatabaseHistory(title,detail,icon); }
+
+    async function renderHistory(){
+      const target=document.getElementById('historyList'); if(!target || !currentUser)return;
+      const {data,error}=await supabaseClient.from('history').select('id,title,detail,icon,created_at').order('created_at',{ascending:false}).limit(6);
+      if(error){console.error(error);return;}
+      target.innerHTML=data?.length ? data.map(item=>`<div class="activity-item"><div class="activity-dot">${escapeHtml(item.icon)}</div><div><b>${escapeHtml(item.title)}</b><p>${escapeHtml(item.detail)}</p></div><time>${escapeHtml(formatTime(item.created_at))}</time></div>`).join('') : '<div style="padding:0 0 14px;color:var(--muted);font-size:12px">Your research activity will appear here.</div>';
+    }
+
+    async function clearHistory(){
+      try{await requireUser(); const {error}=await supabaseClient.from('history').delete().eq('user_id',currentUser.id);if(error)throw error;await renderHistory();showToast('Research history cleared');}
+      catch(error){showError(error);}
+    }
+
+    async function refreshDashboard(){
+      if(!currentUser)return;
+      try{
+        const [{data:projects,error:pErr},{data:authorities,error:aErr}]=await Promise.all([
+          supabaseClient.from('projects').select('id,name,description,case_count,note_count,document_count,updated_at').order('updated_at',{ascending:false}).limit(6),
+          supabaseClient.from('authorities').select('id,title,court,year,subject,project_id').order('saved_at',{ascending:false}).limit(6)
+        ]);
+        if(pErr)throw pErr;if(aErr)throw aErr;
+        const projectTarget=document.querySelector('.projects');
+        if(projectTarget)projectTarget.innerHTML=(projects||[]).slice(0,3).map(p=>`<div class="project"><div class="folder">▰</div><div><b>${escapeHtml(p.name)}</b><small>${p.case_count||0} cases · ${p.note_count||0} notes</small></div><span class="tag">Active</span></div>`).join('') || '<div style="padding:12px 0;color:var(--muted);font-size:12px">No projects yet.</div>';
+        const authorityTarget=document.querySelector('.authorities');
+        if(authorityTarget){
+          const saved=authorities||[];
+          authorityTarget.innerHTML=saved.length ? saved.slice(0,3).map(a=>`<div class="authority"><b>${escapeHtml(a.title)}</b><p><span class="court">${escapeHtml(a.court||'Authority')} · ${escapeHtml(a.year||'')}</span> &nbsp;•&nbsp; ${escapeHtml(a.subject||'Saved authority')}</p></div>`).join('') : `<div class="authority"><b>T. Arivandandam v. T.V. Satyapal</b><p><span class="court">Supreme Court · 1977</span> &nbsp;•&nbsp; Meaningful reading of plaint</p></div>`;
+        }
+        const projectCount=document.querySelector('.nav .count');if(projectCount)projectCount.textContent=(projects||[]).length;
+      }catch(error){showError(error);}
+    }
+
+    async function getProjects(){const user=await requireUser();const {data,error}=await supabaseClient.from('projects').select('*').eq('user_id',user.id).order('updated_at',{ascending:false});if(error)throw error;return data||[];}
+    async function getCases(){const user=await requireUser();const {data,error}=await supabaseClient.from('cases').select('*').eq('user_id',user.id).order('created_at',{ascending:false});if(error)throw error;return data||[];}
+    async function getDocuments(){const user=await requireUser();const {data,error}=await supabaseClient.from('documents').select('*').eq('user_id',user.id).order('added_at',{ascending:false});if(error)throw error;return data||[];}
+    async function getNotes(){const user=await requireUser();const {data,error}=await supabaseClient.from('notes').select('*').eq('user_id',user.id).order('updated_at',{ascending:false});if(error)throw error;return data||[];}
+    async function getAuthorities(){const user=await requireUser();const {data,error}=await supabaseClient.from('authorities').select('*').eq('user_id',user.id).order('saved_at',{ascending:false});if(error)throw error;return data||[];}
+
+    async function addProject(name,description=''){
+      const user=await requireUser();name=(name||'').trim();if(!name)return null;
+      const {data,error}=await supabaseClient.from('projects').insert({user_id:user.id,name,description:(description||'').trim()}).select().single();
+      if(error)throw error;await addDatabaseHistory('Created project',name,'▰');await refreshDashboard();return data;
+    }
+
+    async function addCase(caseData){
+      const user=await requireUser();
+      const payload={user_id:user.id,title:caseData.title||'Untitled case',court:caseData.court||'Unknown court',year:caseData.year||new Date().getFullYear(),subject:caseData.subject||'',description:caseData.description||'',project_id:caseData.projectId||null};
+      const {data,error}=await supabaseClient.from('cases').insert(payload).select().single();if(error)throw error;await addDatabaseHistory('Added case',data.title,'⚖');return data;
+    }
+
+    async function addNote(title,content,projectId=null){
+      const user=await requireUser();const {data,error}=await supabaseClient.from('notes').insert({user_id:user.id,title:title||'Untitled note',content:content||'',project_id:projectId}).select().single();if(error)throw error;await addDatabaseHistory('Created note',data.title,'✎');return data;
+    }
+
+    async function saveAuthority(authority){
+      const user=await requireUser();const payload={user_id:user.id,title:authority.title||'',court:authority.court||'',year:authority.year||null,subject:authority.subject||'',project_id:authority.projectId||null};
+      const {data,error}=await supabaseClient.from('authorities').insert(payload).select().single();if(error)throw error;await addDatabaseHistory('Saved authority',data.title,'⚖');await refreshDashboard();showToast('Authority saved');return data;
+    }
+
+    async function uploadDocument(file,projectId=null){
+      const user=await requireUser();if(!file)return null;
+      const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+      const path=`${user.id}/${crypto.randomUUID()}-${safeName}`;
+      const {error:uploadError}=await supabaseClient.storage.from('legal-documents').upload(path,file,{upsert:false,contentType:file.type||undefined});
+      if(uploadError)throw uploadError;
+      const {data,error}=await supabaseClient.from('documents').insert({user_id:user.id,project_id:projectId,name:file.name,mime_type:file.type||'application/octet-stream',size_bytes:file.size,storage_path:path}).select().single();
+      if(error){await supabaseClient.storage.from('legal-documents').remove([path]);throw error;}
+      await addDatabaseHistory('Added document',file.name,'▣');await refreshDashboard();return data;
+    }
+
+    async function deleteDocumentById(id){
+      const user=await requireUser();
+      const {data,error:readError}=await supabaseClient.from('documents').select('id,name,storage_path').eq('id',id).eq('user_id',user.id).single();if(readError)throw readError;
+      const {error:deleteError}=await supabaseClient.from('documents').delete().eq('id',id).eq('user_id',user.id);if(deleteError)throw deleteError;
+      if(data.storage_path)await supabaseClient.storage.from('legal-documents').remove([data.storage_path]);
+      await addDatabaseHistory('Deleted document',data.name,'×');await refreshDashboard();return true;
+    }
+
+    async function deleteProjectById(id){
+      const user=await requireUser();const {data,error}=await supabaseClient.from('projects').select('name').eq('id',id).eq('user_id',user.id).single();if(error)throw error;
+      const {error:delError}=await supabaseClient.from('projects').delete().eq('id',id).eq('user_id',user.id);if(delError)throw delError;await addDatabaseHistory('Deleted project',data.name,'×');await refreshDashboard();return true;
+    }
+
+    async function deleteAuthorityById(id){
+      const user=await requireUser();const {data,error}=await supabaseClient.from('authorities').select('title').eq('id',id).eq('user_id',user.id).single();if(error)throw error;
+      const {error:delError}=await supabaseClient.from('authorities').delete().eq('id',id).eq('user_id',user.id);if(delError)throw delError;await addDatabaseHistory('Deleted authority',data.title,'×');await refreshDashboard();return true;
+    }
+
+    function workspaceDeleteButton(id,name,type){
+      return `<button class="chip" style="color:#a24036;border-color:#e3bbb6" onclick="event.stopPropagation();deleteWorkspaceItem('${escapeHtml(id)}',${JSON.stringify(name)},'${type}')">Delete</button>`;
+    }
+
+    async function deleteWorkspaceItem(id,name,type='document'){
+      try{
+        if(type==='project')await deleteProjectById(id);
+        else if(type==='authority')await deleteAuthorityById(id);
+        else if(type==='case'){
+          const user=await requireUser();const {error}=await supabaseClient.from('cases').delete().eq('id',id).eq('user_id',user.id);if(error)throw error;await addDatabaseHistory('Deleted case',name,'×');
+        } else await deleteDocumentById(id);
+        await openWorkspace(type==='project'?'projects':type==='authority'?'authorities':type==='case'?'library':'documents');showToast(name+' deleted');
+      }catch(error){showError(error);}
+    }
+
+    async function handleFile(input){
+      const file=input?.files?.[0];if(!file)return;
+      const status=document.getElementById('fileStatus');if(status){status.style.display='block';status.innerHTML='<b>Uploading '+escapeHtml(file.name)+'…</b>'}
+      try{const doc=await uploadDocument(file);if(status)status.innerHTML=`<b>✓ ${escapeHtml(doc.name)}</b><br><span style="font-size:11px">Uploaded securely to your workspace · Ready for AI analysis</span>`;showToast('Document uploaded');}
+      catch(error){if(status)status.innerHTML='';showError(error);}
+    }
+
+    async function handleCaseUpload(input){
+      const file=input?.files?.[0];if(!file)return;
+      try{
+        const doc=await uploadDocument(file);
+        const status=document.getElementById('caseUploadStatus');if(status)status.innerHTML=`<div class="answer" style="margin-top:14px"><b>✓ ${escapeHtml(doc.name)}</b><br><span style="font-size:12px">Case file uploaded securely · ready for structured case analysis</span></div>`;
+        await openWorkspace('library');showToast('Judgment added to Case Library');
+      }catch(error){showError(error);}
+    }
+
+    async function createProject(){
+      const input=document.getElementById('projectName'),name=input?.value.trim();if(!name){input?.focus();return;}
+      try{await addProject(name);input.value='';await openWorkspace('projects');showToast('Research project created');}catch(error){showError(error);}
+    }
+
+    async function importProject(input){
+      const file=input?.files?.[0];if(!file)return;
+      try{
+        const name=file.name.replace(/\.[^/.]+$/,'');const project=await addProject(name,'Imported from '+file.name);showToast('Project imported from your computer');await openWorkspace('projects');
+      }catch(error){showError(error);}
+    }
+
+    async function openProjectDetails(name){
+      document.getElementById('workspaceKicker').textContent='Project workspace';
+      document.getElementById('workspaceTitle').textContent=name;
+      try{
+        const projects=await getProjects(), project=projects.find(p=>p.name===name);if(!project)throw new Error('Project not found');
+        const [cases,notes,documents,authorities]=await Promise.all([getCases(),getNotes(),getDocuments(),getAuthorities()]);
+        const pc=cases.filter(c=>c.project_id===project.id),pn=notes.filter(n=>n.project_id===project.id),pd=documents.filter(d=>d.project_id===project.id),pa=authorities.filter(a=>a.project_id===project.id);
+        document.getElementById('workspaceContent').innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px"><button class="search-button" onclick="showToast('Choose a case from Case Library to add it to this project')">+ Add authority</button><button class="chip" onclick="showToast('Use Documents to upload and attach a file')">Upload document</button><button class="chip" onclick="promptForNote('${project.id}')">+ Add note</button></div><div class="split" style="margin-top:0"><div class="card"><div class="card-head"><div class="card-title">Cases & authorities</div></div><div class="authorities">${pc.length||pa.length ? [...pc.map(c=>`<div class="authority"><b>${escapeHtml(c.title)}</b><p><span class="court">${escapeHtml(c.court)} · ${escapeHtml(c.year)}</span> · ${escapeHtml(c.subject||'Case')}</p></div>`),...pa.map(a=>`<div class="authority"><b>${escapeHtml(a.title)}</b><p><span class="court">${escapeHtml(a.court)} · ${escapeHtml(a.year||'')}</span> · Saved authority</p></div>`)].join('') : '<div class="authority"><b>No material yet</b><p>Add cases or authorities to this project.</p></div>'}</div></div><div class="card"><div class="card-head"><div class="card-title">Project material</div></div><div class="activity">${pd.map(d=>`<div class="activity-item"><div class="activity-dot">▣</div><div><b>${escapeHtml(d.name)}</b><p>Document · ${escapeHtml(formatTime(d.added_at))}</p></div></div>`).join('')}${pn.map(n=>`<div class="activity-item"><div class="activity-dot">✎</div><div><b>${escapeHtml(n.title)}</b><p>Note · ${escapeHtml(formatTime(n.updated_at))}</p></div></div>`).join('')}${!pd.length&&!pn.length?'<div style="padding:10px 0;color:var(--muted);font-size:12px">No project material yet.</div>':''}</div></div></div><div class="notice"><b>Project view:</b> Material is stored in your Supabase workspace and protected by row-level security.</div>`;
+        document.getElementById('workspaceModal').classList.add('open');
+        await addDatabaseHistory('Opened project',name,'▰');
+      }catch(error){showError(error);}
+    }
+
+    async function promptForNote(projectId){
+      const title=prompt('Note title');if(!title)return;const content=prompt('Note content')||'';
+      try{await addNote(title,content,projectId);showToast('Note created');const projects=await getProjects(),p=projects.find(x=>x.id===projectId);if(p)await openProjectDetails(p.name);}catch(error){showError(error);}
+    }
+
+    async function openWorkspace(view){
+      try{
+        await requireUser();
+        const titleMap={research:'Legal research',library:'Case library',projects:'Research projects',documents:'Documents',authorities:'Saved authorities'};
+        document.getElementById('workspaceKicker').textContent='Research workspace';document.getElementById('workspaceTitle').textContent=titleMap[view]||'Workspace';
+        if(view==='research'){
+          document.getElementById('workspaceContent').innerHTML='<div class="answer"><b>Start a source-grounded search.</b> Ask a question to identify relevant statutes, sections, and judicial authorities.</div><div class="search-shell" style="margin-top:16px"><input id="workspaceQuery" class="search-input" placeholder="e.g. What are the grounds for anticipatory bail?"><button class="search-button" onclick="document.getElementById(\'researchQuery\').value=document.getElementById(\'workspaceQuery\').value;closeWorkspace();runSearch()">Search</button></div>';
+        } else if(view==='library'){
+          const cases=await getCases();
+          document.getElementById('workspaceContent').innerHTML=`<div class="answer"><b>Your authorities and judgment files.</b> Add a judgment, analyze it, or remove a case from your workspace.</div><input id="caseUpload" type="file" accept=".pdf,.doc,.docx,.txt" style="display:none" onchange="handleCaseUpload(this)"><button class="search-button" style="margin-top:16px" onclick="document.getElementById('caseUpload').click()">+ Add judgment or case file</button><div id="caseUploadStatus"></div><div id="caseList">${cases.map(c=>`<div class="law-row"><div class="law-badge">${escapeHtml(c.court?.includes('Supreme')?'SC':'CASE')}<br>${escapeHtml(c.year)}</div><div style="flex:1"><b>${escapeHtml(c.title)}</b><p>${escapeHtml(c.subject||'')}</p></div>${workspaceDeleteButton(c.id,c.title,'case')}</div>`).join('') || '<div class="authority"><b>No cases yet.</b><p>Upload a judgment or add a case through the database API.</p></div>'}</div>`;
+        } else if(view==='projects'){
+          const projects=await getProjects();
+          document.getElementById('workspaceContent').innerHTML=`<div class="answer"><b>Organize every authority in one place.</b> Open, import, create, or remove a project from your workspace.</div><input id="projectImport" type="file" accept=".pdf,.doc,.docx,.txt,.zip" style="display:none" onchange="importProject(this)"><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:16px"><button class="search-button" onclick="document.getElementById('projectImport').click()">Import from computer</button></div><div id="projectList" style="margin-top:14px">${projects.map(p=>`<div class="research-card" onclick="openProjectDetails(${JSON.stringify(p.name)})"><div class="case-icon">▰</div><div><b>${escapeHtml(p.name)}</b><p>${p.case_count||0} cases · ${p.note_count||0} notes · ${p.document_count||0} documents</p></div>${workspaceDeleteButton(p.id,p.name,'project')}</div>`).join('') || '<div style="padding:12px;color:var(--muted);font-size:12px">No projects yet.</div>'}</div><div class="search-shell" style="margin-top:16px"><input id="projectName" class="search-input" placeholder="Name your research project" onkeydown="if(event.key===\'Enter\')createProject()"><button class="search-button" onclick="createProject()">Create project</button></div>`;
+        } else if(view==='documents'){
+          const docs=await getDocuments();
+          document.getElementById('workspaceContent').innerHTML=`<div class="answer"><b>Analyze and manage legal documents.</b> Upload a document and it will be stored in Supabase Storage with metadata in your workspace.</div><div style="margin-top:16px;border:2px dashed #b8d4ce;padding:22px;text-align:center;border-radius:8px;color:#56717a"><b>Choose a document to analyze</b><p style="font-size:12px">PDF, DOCX, or TXT · Uploaded to your private Supabase workspace</p><input id="fileUpload" type="file" accept=".pdf,.doc,.docx,.txt" style="display:none" onchange="handleFile(this)"><button class="search-button" onclick="document.getElementById('fileUpload').click()">Choose file</button><div id="fileStatus" style="display:none;margin-top:14px;background:#eaf3f1;padding:10px;border-radius:6px"></div></div><div style="margin-top:16px" id="documentList">${docs.map(d=>`<div class="law-row"><div class="law-badge">${escapeHtml((d.name.split('.').pop()||'FILE').toUpperCase())}</div><div style="flex:1"><b>${escapeHtml(d.name)}</b><p>Uploaded ${escapeHtml(formatTime(d.added_at))}</p></div>${workspaceDeleteButton(d.id,d.name,'document')}</div>`).join('') || '<div class="authority"><b>No documents yet.</b><p>Upload a PDF, DOCX, or TXT file to begin.</p></div>'}</div>`;
+        } else if(view==='authorities'){
+          const authorities=await getAuthorities();
+          document.getElementById('workspaceContent').innerHTML=`<div class="answer"><b>Saved authorities.</b> These records are private to your account and can be attached to research projects.</div><div id="authorityList">${authorities.map(a=>`<div class="law-row"><div class="law-badge">${escapeHtml(a.court?.includes('Supreme')?'SC':'LAW')}<br>${escapeHtml(a.year||'')}</div><div style="flex:1"><b>${escapeHtml(a.title)}</b><p>${escapeHtml(a.subject||'')}</p></div>${workspaceDeleteButton(a.id,a.title,'authority')}</div>`).join('') || '<div class="authority"><b>No saved authorities yet.</b><p>Use saveAuthority(...) to add one.</p></div>'}</div>`;
+        }
+        document.getElementById('workspaceModal').classList.add('open');
+      }catch(error){showError(error);}
+    }
+
+    function setQuery(q){document.getElementById('researchQuery').value=q;addDatabaseHistory('Prepared research query',q,'⌕');}
+    function focusSearch(){document.getElementById('researchQuery').focus();window.scrollTo({top:120,behavior:'smooth'})}
+    async function runSearch(){
+      const q=document.getElementById('researchQuery').value.trim();if(!q){focusSearch();return;}
+      try{await requireUser();await addDatabaseHistory('Research query',q,'⌕');document.querySelector('.modal h2').textContent=q.toLowerCase().includes('arbitral')?'Issue identified: setting aside an arbitral award':'Issue identified: rejection of plaint';document.getElementById('modal').classList.add('open');}
+      catch(error){showError(error);}
+    }
+    function closeWorkspace(){document.getElementById('workspaceModal').classList.remove('open')}
+    function closeModal(){document.getElementById('modal').classList.remove('open')}
+    function showToast(t){let e=document.getElementById('toast');if(!e)return;e.textContent=t;e.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.classList.remove('show'),2200)}
+
+    // Keep modal click-to-close behavior from the original UI.
+    document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+    window.addEventListener('DOMContentLoaded',()=>{ authMode='login'; initApp(); });
+  </script>
+</body></html>
